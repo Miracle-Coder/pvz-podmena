@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#382450">
+  <meta name="version" content="0.5.0">
   <title>ПВЗ: Поймай подмену</title>
   <link rel="icon" href="data:,">
   <style>
@@ -51,6 +52,7 @@
    };
    img.onerror=fail;
    var url=getComputedStyle(document.querySelector('#pair .sprite')).backgroundImage;
+   if(url==="none"){img.onload();return}
    img.src=url.replace(/^url\(["']?|["']?\)$/g,'');
  };
 })();
@@ -622,6 +624,188 @@ dialog .big{width:min(280px,92%);height:clamp(46px,calc(7 * var(--screen)),60px)
  .rewards .prizeHero small{font-size:10px}
  .rewards .take{font-size:12px}
 }
+/* Each shift decorates the shop, leaving the two comparison cards untouched. */
+#festoon{position:absolute;width:100%;top:0;left:0;pointer-events:none;z-index:-2}
+#festoon svg,.mini svg{width:100%;display:block}
+#festoon svg{filter:drop-shadow(0 3px 4px #391c435e)}
+.evening #festoon svg{filter:drop-shadow(0 0 7px var(--glow))}
+@media(prefers-reduced-motion:no-preference){
+ .charm{animation:sway 4s ease-in-out infinite alternate}
+ @keyframes sway{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+}
+#themeName{text-align:center;color:#fff4c0;font-size:.81em;line-height:1;font-weight:900;letter-spacing:.02em}
+#shop[data-theme="0"] .wall{filter:hue-rotate(43deg) saturate(1.25)}
+#shop[data-theme="1"] .wall{filter:hue-rotate(-48deg) saturate(1.15)}
+#shop[data-theme="1"] .desk{filter:hue-rotate(-12deg)}
+#shop[data-theme="2"] .wall{filter:hue-rotate(16deg) brightness(.83)}
+#shop[data-theme="3"] .wall{filter:hue-rotate(-16deg)}
+#shop[data-theme="4"] .wall{filter:saturate(.87) brightness(1.15)}
+#shop[data-theme="5"] .wall{filter:hue-rotate(22deg) saturate(1.26)}
+.specialOrder .ticket{gap:.44em}
+.specialOrder .barcode{display:none}
+.specialOrder[data-phase=choose] #prompt{background:linear-gradient(#fff6b8,#ffd366);color:#54284b;font-weight:1000;box-shadow:0 2px 0 #84321d,0 0 0 2px #884625}
+.seal.special{background:linear-gradient(#fff4a8,#ffae38);border:2px solid #fff9bb;color:#5a2854;font-weight:1000}
+@media(max-aspect-ratio:10/9){
+ #festoon{width:160%;left:-30%;top:8%}
+ .specialOrder .ticket{font-size:.85em}
+}
+@media(min-aspect-ratio:2/1){
+ #festoon{top:-3%}
+}
+.reflected .parcel .sprite,.reflected .lesson>div:last-child .sprite,.viewport.mirrored{transform:scaleX(-1)}
+@media(max-height:500px) and (min-aspect-ratio:10/9){
+ #actions .lens{min-width:0;width:calc(9 * var(--screen))}
+ #actions{margin-bottom:0}
+}
+/* Branch controls and furniture */
+.leftTools{position:absolute;display:flex;gap:.56em;z-index:3;top:calc(12 * var(--u));left:2.6%;font-size:calc(2.2 * var(--u))}
+.leftTools #prizes,.leftTools #home{position:relative;inset:auto;white-space:nowrap;display:flex;height:2.45em;padding:0 .6em;font-size:inherit;font-weight:1000}
+#home{background:linear-gradient(#2eadad,#087877);color:white;--pop:#ff625e}
+#home svg{width:1.75em;height:1.75em}
+#home.ready:after{content:"";position:absolute;right:-.26em;top:-.26em;width:.8em;height:.8em;border-radius:50%;background:#ffcb33;border:2px solid #fff4bd;box-shadow:0 0 .45em #ffae1b}
+#overhang,#decoration{position:absolute;pointer-events:none;z-index:-2;top:0;width:100%;height:var(--edge);overflow:hidden}
+#decoration{z-index:-1}
+#decoration>div{position:absolute;bottom:-1%;width:min(14vw,17svh);filter:drop-shadow(0 3px 4px #391c438c)}
+#decoration svg{display:block;width:100%}
+#decoration .orn-tree{left:2%}
+#decoration .orn-locker{right:1%;width:min(15vw,19svh)}
+#decoration .orn-cat{left:16%;width:min(11vw,12svh)}
+#overhang svg{position:absolute;width:min(12vw,15svh);top:6%;right:19%;filter:drop-shadow(0 1.4em 1em #ffe494)}
+#overhang svg+svg{left:19%}
+.awning{height:19%;background:repeating-linear-gradient(86deg,var(--pop) 0 5%,#ffe8b9 5% 10%);box-shadow:0 3px #502449,0 6px 12px #511e43a1,inset 0 -7px #812f401a;border-radius:0 0 2em 2em}
+.has-counter .desk{border-top:5px solid #7df6da;box-shadow:0 -4px #47344e,inset 0 12px #1fa597,inset 0 16px #0e656c}
+#shop.has-counter .desk:after{position:absolute;inset:0;content:"";background:#078a8366;mix-blend-mode:color}
+@media(max-aspect-ratio:10/9){
+ .leftTools{top:calc(min(5 * var(--screen),9.3vw) + 3.6 * var(--screen));left:3%;gap:1.55vw;font-size:min(3.55vw,2.25svh)}
+ .leftTools #prizes span{display:none}
+ .leftTools #prizes{width:2.55em;padding-inline:0}
+ #decoration>div{width:min(15vw,7.8svh)}
+ #decoration .orn-tree{left:48%}
+ #decoration .orn-locker{right:1%;width:min(16vw,8svh)}
+ #decoration .orn-cat{left:65%;width:min(14vw,7svh)}
+ #overhang svg{left:40%;top:0;width:13vw}
+ #overhang svg+svg{display:none}
+ .awning{height:24%}
+ #shop.has-counter .desk{box-shadow:0 -2px #47344e,inset 0 7px #1fa597,inset 0 9px #0e656c}
+}
+@media(min-aspect-ratio:10/9) and (max-aspect-ratio:4/3){
+ .leftTools #prizes span{display:none}
+ #decoration .orn-cat{left:14%;width:9vw}
+ #decoration .orn-tree{width:11vw}
+}
+@media(max-aspect-ratio:10/9) and (min-aspect-ratio:3/5){
+ #decoration .orn-tree{left:32%}
+ #decoration .orn-locker{right:51%}
+ #decoration .orn-cat{left:21%}
+}
+@media(max-aspect-ratio:10/9) and (max-height:700px){
+ #decoration .orn-tree{left:29%}
+ #decoration .orn-locker{right:51%}
+ #decoration .orn-cat{left:5%}
+}
+.branch{width:min(94vw,480px);background:linear-gradient(#fffdf1,#ffedc9)}
+.branch #content{padding:clamp(10px,2.2svh,19px)}
+.branch h2{margin-bottom:8px;line-height:1.14;color:#462352}
+.ledger,.paints,.cash,.cash strong,.ledger strong,.backHome{display:flex;align-items:center;justify-content:center;gap:.4em;font-weight:1000}
+.ledger{justify-content:space-between;margin:0 0 7px;font-size:clamp(13px,3.8vw,16px);color:#74539d}
+.ledger strong,.cash strong{background:#462454;color:#ffdd69;border-radius:2em;padding:.27em .75em;gap:.22em}
+.ledger svg,.cash .icon,.offer .icon{stroke:none;width:1.34em;height:1.34em}
+.exterior{position:relative;overflow:hidden;border:3px solid #462454;border-radius:16px;background:#a2e8ff;box-shadow:0 3px #c08567}
+.exterior svg{width:100%;display:block}
+.exterior b{position:absolute;background:#43264f;color:#fff4bb;left:50%;bottom:0;transform:translateX(-50%);padding:4px 12px 2px;border-radius:12px 12px 0 0;white-space:nowrap;font-size:clamp(11px,3.1vw,15px)}
+.paints{gap:.62em;font-size:14px;margin:9px auto 6px}
+.paints button{width:34px;height:34px;background:var(--swatch);border:4px solid #fff5dc;box-shadow:inset 0 -4px #490a6c38;border-radius:50%}
+.paints button[aria-pressed=true]{outline:2px solid #442353}
+.paints button[aria-pressed=true]:after{content:"✓";color:white;font-weight:1000;text-shadow:0 2px 2px #574764}
+.fixtures{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(3px,1vw,8px)}
+.fixtures button{min-width:0;background:#f3e5ff;border:2px solid #c8a9e3;border-radius:12px;padding:2px 0 4px;box-shadow:0 3px #b58ac9}
+.fixtures .fitted{background:#d4f7df;border-color:#76ccac;box-shadow:0 3px #418368;color:#08765b}
+.fixtures button[aria-pressed=true]{background:#ffde86;border-color:#854321;box-shadow:0 3px #8f462e}
+.fixtures svg{width:94%;display:block;margin:auto}
+.fixtures b{display:block;font-size:clamp(11px,3vw,15px);font-weight:1000}
+.offer{margin-top:14px;background:#fffaf0;border:2px solid #e6b987;border-radius:16px;padding:10px;display:grid;justify-items:center;align-content:center;gap:4px}
+.offer>b:first-child{font-size:clamp(17px,2.6svh,21px);font-weight:1000}
+.offer small{font-size:clamp(13px,1.9svh,16px);max-width:350px;color:#664674}
+.offer .big,.offer .shortage,.fittedNote{margin:5px auto;min-height:40px;height:clamp(40px,6svh,51px);font-size:clamp(16px,2.35svh,20px)}
+.offer .shortage,.fittedNote{display:grid;place-items:center;width:92%;background:#f6e5c4;color:#8a4823;border-radius:12px}
+.fittedNote{color:#08624d;background:#cdf6e1}
+.tips{margin:10px auto 2px;color:#65416f;font-size:clamp(13px,1.95svh,15px)}
+.backHome{color:#67448c;min-height:40px;margin:auto;padding:0 14px}
+.cash{width:100%;padding:8px;background:#fae3ff;border:2px solid #c099e4;box-shadow:0 3px #8a58ad;border-radius:15px;justify-content:space-between;font-size:clamp(14px,2.2svh,18px)}
+.cash>svg{width:2.6em;flex-shrink:0}
+.cash>span{display:grid;gap:3px;text-align:left;flex:1}
+.cash small{font-size:.84em}
+.results #content{padding:clamp(12px,2.7svh,23px)}
+.results p{margin:10px auto;font-size:clamp(14px,2.2svh,18px)}
+.results .big{margin:10px auto}
+.results .textLink{padding:10px 6px 6px;font-size:14px}
+@media(max-height:700px){
+ .branch #content{padding:10px}
+ .branch h2{font-size:22px}
+ .branch .dismiss{top:5px;width:30px;min-width:30px}
+ .offer{padding:6px;gap:2px;margin-top:10px}
+ .paints{margin:5px auto}
+ .results .stars,.results .total{font-size:30px}
+ .results h2{margin-bottom:4px}
+ .results p{margin:6px 0}
+ .tips{margin-top:5px}
+}
+@media(max-height:500px) and (min-aspect-ratio:4/3){
+ .branch,.results{width:min(95vw,780px)}
+ .branch #content,.results #content{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;align-items:center}
+ .branch h2,.ledger,.exterior,.paints,.results h2,.results .stars,.results .total,.results .receipt,.results p:first-of-type,.results .cash{grid-column:1}
+ .branch .fixtures{grid-row:1/3;grid-column:2;margin-right:28px}
+ .branch .offer{grid-row:3;grid-column:2;margin-top:0}
+ .branch .tips,.branch .backHome{grid-column:2;grid-row:4}
+ .branch .backHome{grid-column:1;grid-row:5}
+ .results p:last-of-type{grid-row:1/3;grid-column:2}
+ .results .big{grid-row:3/5;grid-column:2}
+ .results .textLink{grid-column:2;grid-row:5}
+ .results .textLink:last-child{grid-row:6}
+ .results .big{grid-row:3;min-height:38px}
+ .branch .tips{font-size:12px}
+ .branch .dismiss{right:3px}
+ .ledger{margin:0}
+ .paints{margin:0}
+ .fixtures b{font-size:11px}
+}
+@media(max-aspect-ratio:10/9){
+ #overhang svg{width:10vw;top:20%;left:33%}
+ #decoration{display:flex;align-items:flex-end;justify-content:space-between;padding-inline:48% 1%;gap:1vw}
+ #decoration>div,#decoration .orn-locker,#decoration .orn-cat,#decoration .orn-tree{position:static;width:min(15.7vw,7.3svh);flex-shrink:1}
+ #decoration .orn-cat{width:min(13.5vw,6.6svh)}
+}
+@media(min-aspect-ratio:1/2) and (max-aspect-ratio:10/9), (max-aspect-ratio:10/9) and (max-height:700px){
+ #decoration{padding-inline:1% 51%}
+ #overhang svg{left:34%;top:19%;width:9vw}
+}
+@media(min-aspect-ratio:3/5) and (max-aspect-ratio:10/9){
+ .leftTools{top:10.4svh}
+ #overhang svg{top:0;left:40%;width:10vw}
+ #decoration{padding-inline:48% 2%}
+}
+@media(max-height:500px) and (min-aspect-ratio:4/3){
+ .branch .ledger{font-size:clamp(11px,2.1vw,15px);white-space:nowrap}
+ .ledger strong{padding:.25em .42em}
+ .branch #content{gap:2px 10px}
+ .branch .exterior{max-height:38svh}
+ .branch .exterior svg{height:36svh}
+ .branch .backHome{min-height:30px}
+ .branch .offer{font-size:14px}
+ .branch h2{margin-bottom:2px}
+ .results #content{display:flex;flex-direction:column;justify-content:center;flex-wrap:wrap;height:86svh;gap:3px;padding:8px}
+ .results #content>*{width:48%;margin:1px auto;font-size:clamp(12px,4svh,17px)}
+ .results #content .stars,.results #content .total{font-size:24px}
+ .results .textLink{padding:7px}
+ .results .cash>svg{width:1.9em}
+ .results .receipt{padding:2px}
+}
+@media(max-aspect-ratio:3/5){
+ #overhang svg{top:26%;left:35%;width:10vw}
+ .leftTools{font-size:min(3.25vw,2.1svh)}
+ .leftTools #home,.leftTools #prizes{min-height:32px}
+ .leftTools #prizes{min-width:32px}
+}
 </style>
 <svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg"><defs>
  <symbol id="cube" viewBox="0 0 64 64">
@@ -658,9 +842,11 @@ dialog .big{width:min(280px,92%);height:clamp(46px,calc(7 * var(--screen)),60px)
 </defs></svg>
 <main id="shop">
  <div class="wall"></div>
+ <div id="overhang" aria-hidden="true"></div>
+ <div id="festoon" aria-hidden="true"></div>
  <header>
   <h1><svg><use href="#cube"/></svg><span>ПВЗ<small>Поймай подмену</small></span></h1>
-  <div class="progress hud"><div><b id="shift"></b><span><svg class="icon"><use href="#user"/></svg><span id="position"></span></span></div><div id="steps"></div></div>
+  <div class="progress hud"><div><b id="shift"></b><span><svg class="icon"><use href="#user"/></svg><span id="position"></span></span></div><div id="steps"></div><small id="themeName"></small></div>
   <div class="tools">
    <div class="hud wallet"><svg><use href="#coin"/></svg><strong id="money">0</strong></div>
    <div class="hud" id="lives"></div>
@@ -668,11 +854,13 @@ dialog .big{width:min(280px,92%);height:clamp(46px,calc(7 * var(--screen)),60px)
    <button id="help" class="circle" aria-label="Правила игры"><svg class="icon"><use href="#question"/></svg></button>
   </div>
  </header>
- <button id="prizes" data-action="daily" class="hud" aria-label="Мои награды"><svg class="icon" viewBox="0 0 32 32"><rect x="4" y="13" width="24" height="16" rx="3" fill="#ed475e"/><rect x="2" y="9" width="28" height="8" rx="2" fill="#ff647f"/><path d="M16 9Q1 8 8 2Q13 -1 16 9Q20 -1 25 3Q30 9 16 9Z" fill="#ffac27"/><path fill="#ffe871" d="M13 9H19V29H13Z"/></svg>Награды</button>
+ <nav class="leftTools"><button id="home" class="hud" data-action="home"><svg aria-hidden="true" viewBox="0 0 100 100"><use href="#fix-home"/></svg>Мой ПВЗ</button>
+ <button id="prizes" data-action="daily" class="hud" aria-label="Мои награды"><svg class="icon" viewBox="0 0 32 32"><rect x="4" y="13" width="24" height="16" rx="3" fill="#ed475e"/><rect x="2" y="9" width="28" height="8" rx="2" fill="#ff647f"/><path d="M16 9Q1 8 8 2Q13 -1 16 9Q20 -1 25 3Q30 9 16 9Z" fill="#ffac27"/><path fill="#ffe871" d="M13 9H19V29H13Z"/></svg><span>Награды</span></button></nav>
  <section class="scene" aria-label="Покупатель">
   <div id="person"><div id="face"></div></div>
   <div id="bubble"><b id="buyer"></b><div id="phrase" aria-live="polite"></div></div>
  </section>
+ <div id="decoration" aria-hidden="true"></div>
  <div class="desk"></div>
  <section id="inspect" aria-label="Сверка заказа и возврата">
   <div id="pair"></div>
@@ -773,8 +961,9 @@ function mixed(list){
 function deal(n,recent,first){
  const all=products.map((_,i)=>i);
  const bag=mixed(all.filter(i=>!recent.includes(i)));
- if(first){const k=bag.indexOf(12);if(k>=0)[bag[0],bag[k]]=[12,bag[0]]}
+ if(first){const k=bag.findIndex(id=>id>=36);if(k>=0)[bag[0],bag[k]]=[bag[k],bag[0]]}
  if(bag.length<n)bag.push(...mixed(recent.filter(i=>!bag.includes(i))));
+ if(recent.length===all.length && bag[0]===recent[recent.length-1])bag.push(bag.shift());
  return bag.slice(0,n);
 }
 function makeShift(day,first=false,recent=[]){
@@ -788,7 +977,7 @@ function makeShift(day,first=false,recent=[]){
  const sequence=mixed(types),ids=deal(sequence.length,recent,first);
  const guests=mixed(customers.map((_,i)=>i));
  const lead=(a,v)=>{const j=a.indexOf(v);[a[0],a[j]]=[a[j],a[0]]};
- if(first){lead(guests,6);lead(sequence,'detail')}
+ if(first)lead(sequence,'detail')
  if(day===2&&rand(2))lead(sequence,rand(2)?'count':'code');
  if(day===3)lead(sequence,rand(2)?'ok':'seal');
  if(day===4&&rand(2))lead(sequence,'double');
@@ -833,6 +1022,293 @@ function describe(c){
 </script>
 <script>
 'use strict';
+// All entropy is consumed when a shift is created. Rendering and scoring are pure.
+const seasons=[
+ {title:'Праздник фонарей',night:true,colors:['#ffd75e','#ff7655','#fb4183'],tag:'lantern',
+  lines:['Пока ярмарка открыта, успею поменять?','Сегодня весь город в огоньках!','Слышите музыку с площади?']},
+ {title:'Морская почта',night:false,colors:['#35d9cc','#ff8959','#fff2c5'],tag:'flag',
+  lines:['Мой катер через полчаса!','Заказ с пристани, всё сухое.','Со мной даже чайка в очередь встала.']},
+ {title:'Звездопад',night:true,colors:['#ffdc62','#c39cff','#82edff'],tag:'star',
+  lines:['Видели звезду за окном?','Скорей бы на крышу, там звездопад!','Моё желание… Ой, это секрет.']},
+ {title:'Цветочный рынок',night:false,colors:['#ff6794','#ffcb50','#8be19c'],tag:'flower',
+  lines:['Прямо с рынка. Пахнет пионами?','У вас тут как в оранжерее!','За углом раздают тюльпаны.']},
+ {title:'Снежная почта',night:true,colors:['#eeefff','#94e8ff','#ffc08f'],tag:'snow',
+  lines:['Снег засыпал весь двор!','Как хорошо у вас, тепло…','Отогреюсь и пойду за ёлкой.']},
+ {title:'Лимонадный день',night:false,colors:['#ffe257','#ff9569','#a4e16c'],tag:'citrus',
+  lines:['Жара! У вас есть водичка?','Забегу за лимонадом на обратном пути.','На улице даже асфальт плавится!']}
+];
+const scenarios=[
+ {title:'Две коробки',hint:'Сложи количество в двух коробках',reason:'count',
+  lesson:'Сложи числа на возврате. Сумма должна совпасть с количеством в заказе.',example:['5 шт.','2 + 3'],short:'Сложи две части возврата.'},
+ {title:'Обратная печать',hint:'Читай код возврата справа налево',reason:'code',
+  lesson:'Принтер напечатал код задом наперёд. Прочитай код возврата справа налево и сравни с заказом.',example:['3182','2813'],short:'Код возврата читай справа налево.'},
+ {title:'Зеркальная камера',hint:'Справа зеркальное фото',reason:'detail',
+  lesson:'Камера сняла возврат как в зеркале. Сравни левый край с правым. Само отражение допустимо.',short:'Справа зеркальное фото.'}
+];
+const pick=a=>a[rand(a.length)];
+const modelStart=products.length;
+products.push('Телевизор','Кактус','Термос','Плеер');
+parts.push(
+ [[148,189,78,0,'alien','Рисунок на экране'],[276,160,40,0,'dial','Форма ручки'],[266,226,39,0,'bars','Прорези динамика']],
+ [[182,276,66,0,'flower','Рисунок на горшке'],[180,87,46,0,'sun','Цветок на макушке'],[183,211,45,0,'dots','Узор на ободке']],
+ [[181,204,82,0,'mount','Герб на колбе'],[181,65,41,0,'bars','Риски на крышке'],[181,281,55,0,'stitch','Узор у дна']],
+ [[180,120,59,0,'logo','Значок на кассете'],[116,266,45,0,'dial','Левая кнопка'],[244,266,48,0,'dots','Ряд индикаторов']]
+);
+const palettes=[
+ ['#86f9ff','#14bccc','#126498','#ffbc47'],['#ffbaa0','#ff6451','#b92a62','#fff2a1'],
+ ['#e1bbff','#a171f0','#533cb8','#65ffdf'],['#baffc4','#55cc90','#167574','#ffe868'],
+ ['#fff3a7','#ffb332','#ed6336','#51e4e6'],['#ffb9e8','#ef648c','#9e3576','#85ffff']
+];
+const largePrint=['mount','moon','heart','patch','flower','alien','planet','kite','bolt','clover','logo','sun','paws','wave'];
+const smallPrint=['dots','bars','stitch','dial','screw','stripes','rivets','arrows'];
+const facts=[
+ 'Мне в подарок пришло ещё одно.','Проверьте, пожалуйста, всё ли на месте.','В чеке дата вчерашняя, всё верно.',
+ 'Кот уже присвоил коробку…','Надеюсь, вы ещё принимаете возвраты!','Кажется, заказ оформился дважды…',
+ 'У меня автобус через пять минут!','Упаковка сильно помялась в дороге.','Может, забрать взамен что-то другое?',
+ 'Вот и пригодился электронный чек.','Ох, с этими коробками вечно путаница!','А бонусы за покупку вернутся?'
+];
+const remarks={
+ 0:'Для моих ушей великоваты!',1:'Дома померили. Чуть жмут.',2:'В коробке осталась карта памяти?',3:'Для ручной клади не подошёл.',
+ 4:'С моей приставкой не дружит.',5:'Для большой семьи маловат.',6:'Ремешок свободный, часы спадают.',7:'Мишка не поместился в кроватку.',
+ 8:'У нас дома уже целая парковка!',9:'В посудомойку не влезает.',10:'Свет слишком яркий для спальни.',11:'Соседи просят вернуть.',
+ 12:'Он ночью сам ходит по квартире!',13:'Хлеб у нас шире прорези.',14:'А второй ролик где искать?',15:'В ванной целая стая таких.',
+ 16:'До Луны не долетела…',17:'У бабушки теперь смартфон!',18:'Такого же лиса подарили друзья.',19:'Поездку пришлось отложить.',
+ 20:'Пора делать уроки, сказали дома.',21:'Палатка на двоих оказалась тесной.',22:'Как ни тряси, снег быстро оседает.',23:'Мой кот его боится.',
+ 24:'Шляпа с метлы слетает!',25:'С тренировками пока перерыв.',26:'Ловит только джаз!',27:'Монетки уже не помещаются.',
+ 28:'Лестница до полки не дотянулась.',29:'Ключ случайно не у вас?',30:'Будит даже соседей.',31:'Не ныряет, хоть ты тресни.',
+ 32:'Поверх шапки не налез.',33:'Дома объявили тихий час.',34:'Ночью светит как днём.',35:'В домик никто не заселился.',
+ 36:'А мультики он показывает?',37:'У нас дома слишком мало солнца.',38:'В держатель на велике не влезает.',39:'Кассет дома так и не нашлось!'
+};
+function makeLook(c,previous){
+ const id=c.order.item;
+ const old=previous||{};
+ const palette=pick(palettes.map((_,i)=>i).filter(i=>i!==old.palette));
+ const body=pick([0,1,2].filter(i=>i!==old.body));
+ const hue=pick([0,25,-25,64,-68,118,180].filter(n=>n!==old.hue));
+ const kinds=[];
+ for(const [x,y,size,angle,kind] of parts[id]){
+  const pool=size>=46?largePrint:smallPrint;
+  const prior=old.kinds&&old.kinds[kinds.length];
+  const options=pool.filter(k=>k!==prior&&!kinds.includes(k));
+  kinds.push(!prior&&rand(3)===0&&!kinds.includes(kind)?kind:pick(options));
+ }
+ return {palette,body,hue,kinds,trim:rand(3)};
+}
+function prepareShift(day,history,first){
+ const cases=makeShift(day,first,history.recent);
+ const theme=pick(seasons.map((_,i)=>i).filter(i=>i!==history.lastTheme && (day!==3||seasons[i].night)));
+ const themeLines=mixed(seasons[theme].lines),phrases=mixed(facts);
+ const plan=mixed(['place','item','item','place','phrase','guest','item','phrase','guest','place','phrase','item']);
+ // Always attach the special label to matching and mismatching returns.
+ if(day>=2){
+  const event=day<5?(history.lastEvent==null||history.lastEvent===2?rand(2):1-history.lastEvent):
+   !(history.learned||[]).includes(2)&&history.lastEvent!==2?2:pick([0,1,2].filter(e=>e!==history.lastEvent));
+  const pool=cases.filter(c=>!c.double&&c.order.seal===null);
+  const mismatch=pick(pool.filter(c=>diff(c)===scenarios[event].reason));
+  const honest=pick(pool.filter(c=>diff(c)==='ok'));
+  const reason=event===2?pick(['code','count']):'detail';
+  const extra=pick(pool.filter(c=>diff(c)===reason));
+  for(const c of [honest,mismatch,rand(2)?extra:null].filter(Boolean)){
+   c.event=event;
+   if(event===2)continue;
+   if(event===0){
+    c.order.count=4+rand(5);
+    c.actual.count=c.order.count+(c===mismatch?(c.order.count<8&&rand(2)?1:-1):0);
+    c.cut=1+rand(c.actual.count-1);
+   }else if(c.order.code===reverseCode(c.order.code)||c.actual.code===reverseCode(c.order.code)||c.order.code===reverseCode(c.actual.code)){
+    const a=1+rand(8),b=rand(10),d=(a+2)%10;
+    c.order.code=''+a+b+a+d;
+    c.actual.code=c===mismatch?''+a+((b+1)%10)+a+d:c.order.code;
+   }
+  }
+  // Introduce the rule early without fixing the correct answer.
+  if(!cases.slice(0,3).some(c=>c.event!=null)){
+   const i=cases.findIndex(c=>c.event!=null),j=1+rand(2);
+   [cases[i],cases[j]]=[cases[j],cases[i]];
+   for(const k of ["order","actual"])[cases[i][k].item,cases[j][k].item]=[cases[j][k].item,cases[i][k].item];
+  }
+  history.lastEvent=event;
+ }
+ for(const [i,c] of cases.entries()){
+  const id=c.order.item;
+  c.look=makeLook(c,(history.styles||{})[id]);
+  c.words=({place:()=>themeLines.pop(),item:()=>remarks[id],phrase:()=>phrases.pop(),guest:()=>customers[c.who][c.line]})[plan[i]]();
+ }
+ history.lastTheme=theme;
+ return {cases,theme};
+}
+const reverseCode=code=>code.split('').reverse().join('');
+function labelFor(c,obj){
+ const right=obj===c.actual;
+ return {
+  number:right&&c.event===1?reverseCode(obj.code):obj.code,
+  quantity:right&&c.event===0?c.cut+'+'+(obj.count-c.cut):String(obj.count)
+ };
+}
+// The same bit that selects the drawing also selects the explanation.
+const signs={
+ logo:['звезда','молния'],patch:['звезда','молния'],heart:['ромб','сердце'],
+ mount:['одна вершина','две вершины'],moon:['звезда','луна'],swirl:['звезда','сердце'],
+ alien:['полоска','два глаза'],dial:['квадрат','треугольник'],screw:['минус','плюс'],
+ number:['цифра 1','цифра 7'],clover:['3 листка','4 листка'],wave:['1 волна','2 волны'],
+ sun:['4 луча','8 лучей'],stars:['2 звезды','3 звезды'],dots:['2 точки','3 точки'],
+ bars:['2 полоски','3 полоски'],gauge:['2 риски','3 риски'],rivets:['2 заклёпки','3 заклёпки'],
+ flower:['5 лепестков','6 лепестков'],paw:['3 пальца','4 пальца'],paws:['3 пальца','4 пальца']
+};
+const shapeClues={
+ kite:'Полоска внутри ромба повёрнута.',bolt:'Сравни форму молнии и положение искры.',
+ planet:'Кольцо планеты наклонено иначе.',stitch:'Стежки наклонены в другую сторону.',
+ button:'Узор на пуговице отличается.',snow:'Проверь центр снежинки.',
+ stripes:'Зигзаг перевёрнут.',arrows:'Стрелки направлены по-разному.'
+};
+function detailClue(c){
+ if(c.double)return 'Оба отличия отмечены на фото.';
+ const i=Math.log2(c.order.detail^c.actual.detail),k=c.look.kinds[i];
+ const labels=signs[k],bit=(c.order.detail>>i)&1;
+ if(labels){
+  const prefix=c.order.item===8&&i===1&&k==='bars'?'Спойлер. ':'';
+  return prefix+'В заказе '+labels[bit]+', в возврате '+labels[1-bit]+'.';
+ }
+ if(c.event===2)return 'С учётом отражения узор всё равно другой.';
+ return shapeClues[k]||'Проверь рисунок в кружке.';
+}
+function explanation(c){
+ if(c.event===0){
+  const total=c.actual.count;
+  const sum=c.cut+' + '+(total-c.cut)+' = '+total;
+  if(diff(c)==='count')return sum+' шт., а нужно '+c.order.count+'.';
+  if(diff(c)==='ok')return sum+'. Комплект полный, всё совпало!';
+ }
+ if(c.event===1){
+  const code=c.actual.code;
+  if(diff(c)==='code')return 'Справа налево — '+code+'. В заказе '+c.order.code+'.';
+  if(diff(c)==='ok')return 'Справа налево — '+code+'. Всё совпало!';
+ }
+ if(c.event===2&&diff(c)==='ok')return 'Это просто отражение. Всё совпало!';
+ if(diff(c)==='detail'&&c.look)return detailClue(c);
+ return describe(c);
+}
+
+// Layered vector parts share one palette bank across the counter, zoom and album.
+function factoryDefs(){
+ const tones=[...palettes,['#e7eaff','#8695b1','#454766'],['#687299','#302f57','#1e213d'],['#dcfa81','#61c55e','#147564']];
+ const defs=tones.map(([a,b,c],i)=>'<linearGradient id="mix'+i+'" x1="0%" y1="0%" x2="20%" y2="100%"><stop stop-color="'+a+'"/><stop offset=".34" stop-color="'+b+'"/><stop offset=".82" stop-color="'+b+'"/><stop offset="1" stop-color="'+c+'"/></linearGradient>').join('');
+ document.querySelector('.defs defs').insertAdjacentHTML('beforeend',defs);
+}
+function assembly(id,look){
+ const {body:b,palette:p,trim:t}=look,edge='#472841',gold=palettes[p][3];
+ const ink=i=>'url(#mix'+i+')';
+ const casing=ink(p),dark=ink(7),metal=ink(6),leaf=ink(8);
+ const rect=(x,y,w,h,r,f,sw=5)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+f+'" stroke="'+edge+'" stroke-width="'+sw+'"/>';
+ const disc=(x,y,r,f,sw=4)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'" stroke="'+edge+'" stroke-width="'+sw+'"/>';
+ const path=(d,f,stroke=edge,w=5)=>'<path d="'+d+'" fill="'+f+'" stroke="'+stroke+'" stroke-width="'+w+'"/>';
+ const line=(d,col,w=6)=>path(d,'none',col,w);
+ const shine=d=>line(d,'#ffffff95',6);
+ const repeat=(n,make)=>Array.from({length:n},(_,i)=>make(i)).join('');
+ const group=(s,content)=>'<g transform="'+s+'">'+content+'</g>';
+ const grill=(x,y,w,n)=>repeat(n,i=>rect(x,y+i*9,w,4,2,'#483451',0));
+ const foot=rect(61,273,50,43,12,dark)+rect(252,273,50,43,12,dark);
+ if(id===36){
+  const aerial=b===0?[107,222]:b===1?[135,275]:[71,263],r=[53,24,39][b];
+  return foot+repeat(2,i=>line('M182 103L'+aerial[i]+' '+(24+i*17),edge,11)+line('M182 103L'+aerial[i]+' '+(24+i*17),'#c4d2ec',4)+disc(aerial[i],24+i*17,10,gold))+
+   rect(22,87,319,213,r,dark)+rect(19,80,315,212,r,casing)+shine('M44 116Q52 91 83 92H231')+
+   rect(39,111,200,158,r-4,'#ffecb6')+rect(51,122,177,136,r-8,dark)+
+   repeat(6,i=>line('M69 '+(140+i*18)+'h139','#c2feff19',4))+
+   path('M60 187V158Q60 130 90 130H175L79 249Q59 244 60 221Z','#bff8fc22','none',0)+
+   disc(276,160,29,dark)+disc(276,158,24,gold)+shine('M262 150q5 -10 17 -8')+
+   rect(248,203,60,45,13,metal,4)+grill(254,258,47,2)+repeat(2+t,i=>disc(252+i*14,111,4,gold,2));
+ }
+ if(id===37){
+  const branch=(x,y,flip)=>group('translate('+x+' '+y+') scale('+flip+' 1)',path('M0 64C55 64 79 50 79 8V-12C79 -49 39 -45 39 -10V5Q39 23 0 22Z',leaf)+shine('M50 -16q2 -12 12 -9'));
+  const bloom=(x,y)=>group('translate('+x+' '+y+')',repeat(6,i=>group('rotate('+60*i+')',disc(0,-15,11,casing,3)))+disc(0,0,9,gold,3));
+  return branch(155,113-b*14,-1)+branch(207,87+b*18,1)+
+   rect(127-b*6,39,106+b*12,194,53,leaf)+line('M164 51Q137 92 157 199M203 51Q229 110 207 199','#227c5470',4)+
+   shine('M144 100Q142 61 174 51')+repeat(3,i=>line('M163 '+(118+i*27)+'l7 6 6 -8m11 2 6 6 6 -8','#fff5b9',3))+
+   bloom(t===1?98:266,t===1?75-b*14:53+b*18)+
+   path(b===1?'M83 214L98 306Q102 333 131 333H231Q260 333 264 306L279 214Z':'M87 214Q53 330 155 333H209Q304 331 275 214Z',casing)+
+   rect(69,189,224,43,19,gold)+shine('M82 204Q88 198 108 198H145M107 247Q98 276 116 301')+
+   repeat(2+t,i=>disc(122,250+i*17,4,'#fff2a1',1)+disc(242,250+i*17,4,'#fff2a1',1));
+ }
+ if(id===38){
+  const w=[167,186,152][b],x=181-w/2;
+  const handle=t===2?path('M124 66V34Q124 10 151 10H208Q235 10 235 36V67','none',edge,21)+line('M124 66V34Q124 10 151 10H208Q235 10 235 36V67',gold,12):
+   path('M244 135Q345 112 309 214Q290 258 242 252','none',edge,30)+line('M244 135Q345 112 309 214Q290 258 242 252',casing,20);
+  return handle+rect(x,100,w,237,33,metal)+rect(x,92,w,225,32,casing)+
+   rect(x+2,141,w-4,122,b===0?36:14,'#ffffff37',3)+
+   rect(x+9,80,w-18,35,13,metal)+rect(x+4,35,w-8,61,17,casing)+rect(x,85,w,13,6,gold,3)+
+   repeat(3,i=>line('M'+(x+20+i*10)+' 47v24m'+(w-44-i*20)+' -24v24','#3818556a',4))+
+   shine('M'+(x+15)+' 166v59M'+(x+17)+' 126h34')+disc(181,203,48,'#fff2ce',4)+line('M139 308H221',gold,5);
+ }
+ const radius=[24,43,16][b];
+ return rect(80,29,60,36,9,dark)+rect(215,29,57,38,10,gold)+
+  (t===1?line('M200 45Q207 -3 266 15Q308 26 290 112',edge,9):'')+
+  rect(48,54,270,271,radius,dark)+rect(42,45,267,268,radius,casing)+
+  shine('M58 91Q58 60 90 60H225')+rect(67,77,222,140,21,'#ffe8b6')+
+  rect(80,92,196,110,15,t===0?gold:metal,3)+rect(91,151,175,40,16,dark,3)+
+  repeat(2,i=>disc(121+i*113,171,15,metal,2)+disc(121+i*113,171,7,edge,2))+
+  grill(96,110,39,3)+grill(225,110,39,3)+rect(146,164,64,14,7,'#ffd265',2)+
+  disc(116,266,31,dark)+disc(116,263,25,gold)+rect(218,245,53,40,14,dark,4)+grill(162,246,36,5);
+}
+function motif(kind,v){
+ const shape=(d,fill='#ffce55',stroke='#432441',w=6)=>'<path d="'+d+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+w+'"/>';
+ const line=(d,w=10)=>shape(d,'none','#fff9da',w+7)+shape(d,'none','#48264a',w);
+ const times=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+ switch(kind){
+  case 'planet':return '<circle r="33" fill="#5edfee" stroke="#382744" stroke-width="6"/><ellipse rx="47" ry="12" transform="rotate('+(v?34:-34)+')" stroke="#4c2940" stroke-width="10" fill="none"/><ellipse rx="47" ry="12" transform="rotate('+(v?34:-34)+')" stroke="#ffdc54" stroke-width="5" fill="none"/>';
+  case 'kite':return shape('M0 -47L34 -10 0 35 -34 -10Z',v?'#e95062':'#6aaaff')+line(v?'M-24 -10H24':'M0 -33V21',7);
+  case 'bolt':return shape(v?'M-11 -44L-40 7H-8L-19 46 40 -10H10L32 -44Z':'M5 -45L-38 12H-6V44L39 -13H5Z',v?'#ffcd32':'#95ffed')+line(v?'M-23 -20L-35 -39':'M25 25L40 40',7);
+  case 'clover':return times(3+v,i=>'<g transform="rotate('+i*360/(3+v)+')"><circle cy="-23" r="20" fill="#77de92" stroke="#37254a" stroke-width="6"/></g>')+'<circle r="11" fill="#ffe561"/>';
+  case 'paws':return variant('paw',v);
+  case 'wave':return line(v?'M-36 25Q-17 -19 0 7Q20 38 38 -18M-36 -16Q-17 -46 0 -29':'M-36 0Q-16 -38 0 -6Q21 27 38 -16');
+  case 'stripes':return line(v?'M-36 20L-12 -17 12 20 36 -17':'M-36 -17L-12 20 12 -17 36 20',13);
+  case 'rivets':return times(2+v,i=>'<circle cx="'+(i-(1+v)/2)*33+'" r="13" fill="#ffefbc" stroke="#452343" stroke-width="7"/>');
+  case 'arrows':return line(v?'M-30 -22L-7 0 -30 22M4 -22L27 0 4 22':'M30 -22L7 0 30 22M-4 -22L-27 0 -4 22',11);
+  default:return variant(kind,v);
+ }
+}
+function festoon(theme){
+ const {tag,colors}=seasons[theme];
+ const ornament=(i)=>{
+  const c=colors[i%3];
+  switch(tag){
+   case 'citrus':return '<circle cy="22" r="16" fill="'+c+'" stroke="#fff4b1" stroke-width="3"/><path d="M0 9v26M-12 15l24 14M12 15l-24 14" stroke="#fff5c3" stroke-width="2"/>';
+   case 'lantern':return '<rect x="-7" y="3" width="14" height="37" rx="3" fill="#613258"/><rect x="-14" y="7" width="28" height="28" rx="10" fill="'+c+'" stroke="#ffcf71" stroke-width="2"/><path d="M-5 10Q-10 23 -5 32M0 39v9" stroke="#fff1a7" stroke-width="3" fill="none"/>';
+   case 'flag':return '<path d="M-17 4H17L0 41Z" fill="'+c+'" stroke="#fff6cd" stroke-width="2"/>';
+   case 'star':return '<path d="M0 4L5 16 19 18 9 27 12 41 0 34 -12 41 -9 27 -19 18 -5 16Z" fill="'+c+'" stroke="#ffefbc" stroke-width="2"/>';
+   case 'snow':return '<g transform="translate(0 22) scale(.43)">'+variant('snow',i%2)+'</g>';
+   default:return '<g transform="translate(0 24) scale(.46)">'+variant('flower',i%2)+'</g>';
+  }
+ };
+ return '<svg viewBox="0 0 1000 132" preserveAspectRatio="xMidYMin slice"><path d="M0 0Q250 136 500 0Q750 136 1000 0" fill="none" stroke="#6c3e57" stroke-width="4"/>'+Array.from({length:18},(_,i)=>{
+  const pos=(i%9+.5)/9,x=pos*500+(i>8?500:0),y=272*pos*(1-pos);
+  return '<g transform="translate('+x+' '+y+')"><circle r="4" fill="#ffef9c"/><g class="charm" style="animation-delay:-'+i*.34+'s">'+ornament(i)+'</g></g>';
+ }).join('')+'</svg>';
+}
+function setScene(){
+ if($('shop').dataset.theme===String(run.theme))return;
+ const s=seasons[run.theme];
+ $('shop').dataset.theme=run.theme;
+ $('shop').classList.toggle('evening',s.night);
+ $('festoon').innerHTML=festoon(run.theme);
+ $('shop').style.setProperty('--glow',s.colors[0]);
+ $('shop').style.setProperty('--trim',s.colors[1]);
+ $('themeName').textContent=s.title;
+}
+function eventLesson(c){
+ const spec=scenarios[c.event];
+ const sample=c.event===2?'<div class="lesson">'+[0,1].map(v=>'<div>'+sprite({item:3,detail:4})+'<span>'+(v?'Отражение':'Заказ')+'</span></div>').join('')+'</div>':
+  '<div class="lesson sample"><b>'+spec.example[0]+'</b> ↔ <b>'+spec.example[1]+'</b></div>';
+ const tip=c.event===2?'Здесь всё совпало. Если изменился рисунок, нажми «Подмена!» и отметь его на любом фото. Сверь и этикетку.':
+  'На примере всё верно. Если данные не сходятся, нажми «Подмена!» и выбери «'+reasons[spec.reason]+'». Не забудь проверить и сам товар.';
+ dialog('intro urgent'+(c.event===2?' reflected':''),spec.title,
+  '<div class="ribbon">ОСОБЫЙ ЗАКАЗ · +'+(owned('lamp')?75:50)+' МОНЕТ</div><p>'+spec.lesson+'</p>'+
+  sample+'<div class="guideText">'+tip+'</div>'+
+  btn('understood','К заказу','big green','next'),false);
+}
+
+</script>
+<script>
+'use strict';
 // Local calendar dates avoid UTC rollover in the middle of the evening.
 function localDay(){
  const d=new Date();
@@ -853,11 +1329,11 @@ const feats=[
  ['Острый глаз','Найди обе детали в трёх заказах','pairs',3,21],
  ['Постоянный гость','Открой подарки в 3 разных дня','days',3,31],
  ['Старший смены','Заверши 7 смен','wins',7,28],
- ['Весь каталог','Проверь все 36 товаров','unique',36,29],
+ ['Весь каталог','Проверь все 40 товаров','unique',40,29],
  ['Мастер ПВЗ','Дай 100 верных ответов','right',100,24]
 ];
 function loadCareer(){
- return Object.assign({recent:[],seen:[],stickers:[],medals:[],tickets:0,days:0,lastGift:-1,
+ return Object.assign({bank:0,built:[],paint:0,styles:{},learned:[],recent:[],seen:[],stickers:[],medals:[],tickets:0,days:0,lastGift:-1,
   stats:{},introduced:[],today:null},read('.career',{}));
 }
 function saveCareer(){write('.career',career)}
@@ -876,6 +1352,7 @@ function available(){
 }
 function noteGoods(){
  const item=current().order.item;
+ career.styles[item]=current().look;
  const recent=career.recent;
  if(recent[recent.length-1]===item)return;
  if(recent.length===products.length)recent.length=0;
@@ -914,7 +1391,10 @@ function recordAnswer(c,correct){
  saveCareer();
 }
 function completeShift(){
- if(run.paid||run.lives===0)return;
+ if(run.paid)return;
+ settle();
+ refreshHome();
+ if(run.lives===0){saveCareer();return}
  run.paid=true;
  const stats=career.stats;
  stats.wins=(stats.wins||0)+1;
@@ -928,6 +1408,10 @@ function notifyPrize(text){
  toastId=setTimeout(()=>toast.classList.remove('visible'),2700);
 }
 function tile(item,style=''){
+ if(item>=modelStart){
+  const styleOfItem=career.styles[item]||{palette:item%6,trim:0,body:item%3};
+  return '<span class="mini '+style+'"><svg viewBox="0 0 362 362" stroke-linecap="round" stroke-linejoin="round">'+assembly(item,styleOfItem)+'</svg></span>';
+ }
  return '<span class="mini sheet'+Math.floor(item/12)+' '+style+'" style="background-position:'+(item%4*100/3)+'% '+Math.floor(item%12/4)*50+'%"></span>';
 }
 function badgeButton(){
@@ -935,10 +1419,18 @@ function badgeButton(){
  b.classList.toggle('hasGift',available());
  b.title='Награды · '+career.medals.length+' из '+feats.length;
 }
+function nextSticker(){
+ const seed=(career.days*13+18)%products.length;
+ for(let j=0;j<products.length;j++){
+  const i=(seed+j)%products.length;
+  if(!career.stickers.includes(i))return i;
+ }
+ return seed;
+}
 function rewardView(tab='daily',receipt=''){
  const t=daily(),[goal,,need]=mission(),pending=career.lastGift<t.day;
- const i=(career.days*13+18)%products.length;
- const next=pending?i:(career.days*13+5)%products.length;
+ const i=nextSticker();
+ const next=pending?i:career.stickers[career.stickers.length-1]??i;
  const tabs=['daily','medals','book'].map((key,j)=>btn(key,['Сегодня','Медали','Альбом'][j],tab===key?'on':'')).join('');
  let html='';
  if(tab==='daily'){
@@ -966,7 +1458,7 @@ function claimGift(action){
  const t=daily();
  let receipt='';
  if(action==='gift'&&career.lastGift<t.day){
-  const i=(career.days*13+18)%products.length;
+  const i=nextSticker();
   career.lastGift=t.day;career.days++;career.stats.days=career.days;
   if(!career.stickers.includes(i)){career.stickers.push(i);receipt='★ В альбоме новая наклейка'}
   else{career.tickets++;receipt='Альбом полон! +1 билет'}
@@ -977,6 +1469,122 @@ function claimGift(action){
  }else return;
  saveCareer();rewardView('daily',receipt);tone('win');
  if(!reduced.matches)celebrate($('modal').querySelector('.receipt'),18);
+}
+
+</script>
+<script>
+'use strict';
+// Prices are paid only from settled shifts. The score for the open shift stays separate.
+const catalogue=[
+ ['tree','Мандариновое дерево',250,'+50 монет за успешную смену'],
+ ['awning','Полосатый навес',500,'+10 монет за каждый верно принятый возврат'],
+ ['lamp','Тёплый свет',900,'+25 монет за каждый верный ответ в особом заказе'],
+ ['counter','Прочная стойка',1500,'Штраф за ошибку снижается с 50 до 25 монет'],
+ ['locker','Постамат',2500,'+150 монет за успешную смену'],
+ ['cat','Кот Пломбир',3600,'+1 билет за смену без ошибок']
+];
+const finishes=[['Черника','#9464e1','#6240ac','#493071'],['Мята','#48d7b6','#12958c','#146470'],['Малина','#ff7290','#dc4465','#8e345c']];
+const owned=id=>career.built.includes(id);
+const canBuild=()=>catalogue.some(([key,,cost])=>!owned(key)&&career.bank>=cost);
+function settle(){
+ if(run.deposit!=null)return;
+ const won=run.lives>0;
+ run.rent=won?(owned('tree')?50:0)+(owned('locker')?150:0):0;
+ run.catGift=won&&owned('cat')&&run.answers.every(a=>a.ok);
+ if(run.catGift)career.tickets++;
+ run.deposit=won?run.score+run.rent:Math.floor(run.score/2);
+ career.bank+=run.deposit;
+}
+function payout(c){
+ return (owned('awning')&&diff(c)==='ok'?10:0)+(owned('lamp')&&c.event!=null?25:0);
+}
+function credit(){
+ const details=run.deposit==null?'':(run.lives?'В кассу':'В кассу · 50%')+' +'+run.deposit+
+ (run.rent?' (из них за ПВЗ +'+run.rent+')':'')+(run.catGift?' · +1 билет':'');
+ return '<button data-action="home" class="cash">'+asset('home')+'<span><b>'+(canBuild()?'Улучшить ПВЗ':'Мой ПВЗ')+'</b><small>'+details+'</small></span><strong>'+svg('coin')+career.bank+'</strong></button>';
+}
+// The shop and the game share the same hand-drawn fixtures.
+function asset(id){
+ return '<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#fix-'+id+'"/></svg>';
+}
+function registerFixtures(){
+ const fixture=(id,body)=>'<symbol viewBox="0 0 100 100" id="fix-'+id+'"><g stroke="#452542" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">'+body+'</g></symbol>';
+ const repeat=(n,draw)=>Array.from({length:n},(_,i)=>draw(i)).join('');
+ const shade=repeat(5,i=>'<path d="M'+(10+i*16)+' 18h16l'+(i*3-3)+' 34v9a9.5 9.5 0 0 1-19 0v-9Z" fill="'+(i%2?'#fff1c0':'var(--pop,#ff6966)')+'" stroke-width="2.7"/>');
+ const fruits=[[24,38],[69,43],[45,22],[49,47],[76,21]].map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="7" stroke-width="2.4" fill="#ff951e"/><circle cx="'+(x-2)+'" cy="'+(y-2)+'" r="2" fill="#fff5a8" stroke="none"/>').join('');
+ const cat='<path d="M58 84Q103 98 92 55Q86 46 81 61Q79 75 58 67Z" fill="#ff9831"/><path d="M88 64l5 2m-13 9 6 6" stroke="#dc5b23"/><rect x="22" y="46" width="56" height="45" rx="20" fill="#ffb143"/><path d="M40 89Q31 54 51 59Q68 58 62 89" fill="#fff8d7" stroke="none"/><path d="M17 37L16 9Q17 4 38 20Q51 17 61 20Q82 3 82 12L80 38C93 85 1 82 17 37" fill="#ffb24c"/><path d="M24 28l-1-10 10 7m34 0 9-7-1 11" fill="#fa7465" stroke="none"/><path d="M44 22l1 6m6-7v10m7-9-1 5" stroke="#df6923"/><path d="M20 51q9-10 26-3l4 4 4-4q18-6 24 3c-5 24-53 24-58 0" fill="#fff8da" stroke="none"/><path d="M29 43q5-7 10 0m20 0q5-7 10 0M43 54q4 5 7-1 4 6 8 0M48 50h4l-2 2Z" fill="none" stroke-width="3"/><path d="M32 68q18 7 36 0" stroke="#19afa6" stroke-width="6"/><circle cx="50" cy="73" r="5" fill="#ffe764" stroke-width="2"/><path d="M26 92q-3-15 10-13 11 0 9 13Zm29 0q-2-14 9-13 12-1 10 13Z" fill="#fff4d3"/>';
+ const defs=fixture('home','<rect x="14" y="38" width="72" height="49" rx="6" fill="#ffd47a"/><path d="M25 87V60h20v27M55 60h21v16H55Z" fill="#78e4ee"/><g transform="translate(0 1) scale(1 .8)">'+shade+'</g>')+
+ fixture('tree','<path d="M46 69V38h8v31" fill="#be693a"/><path d="M15 31q-1-17 19-16C45-2 68 3 71 13Q95 9 89 35C102 53 73 70 60 57Q41 67 34 56 1 64 15 31" fill="#3ba260"/><path d="M19 32q3-14 16-13 17-17 31-5M55 37q12-8 22-4" stroke="#a9ee62" stroke-width="7" fill="none"/>'+fruits+'<path d="M27 67h46l-6 26H33Z" fill="#ed613d"/><rect x="23" y="64" width="54" height="11" rx="5" fill="#ffa456"/><path d="M38 81l1 6" stroke="#ffcc7b"/>')+
+ fixture('awning','<g transform="translate(0 6)">'+shade+'<path d="M5 52H95" opacity=".3"/><rect x="8" y="12" width="84" height="9" rx="4" fill="#ffb955"/></g>')+
+ fixture('lamp','<path d="M50 4V36" stroke-width="7"/><circle cx="50" cy="67" r="18" fill="#fff696"/><path d="M41 25h18l4 13Q85 43 90 66H10Q15 43 37 38Z" fill="#ffaf32"/><path d="M26 55q4-8 15-10" fill="none" stroke="#fff393" stroke-width="6"/><path d="M7 67h86M35 37h30"/><path d="M24 79l-6 6m58-6 6 6M50 92v4" stroke="#ffd441" stroke-width="5"/>')+
+ fixture('counter','<rect x="10" y="35" width="80" height="51" rx="5" fill="#23b5ad"/><path d="M16 45H84M20 50v29m60-29v29" stroke="#87f7ca"/><path d="M23 32V16h32v16" fill="#574073"/><rect x="4" y="28" width="92" height="12" rx="5" fill="#ffbf59"/><path d="M50 46l5 10 12 2-9 9 2 11-10-6-10 6 2-11-9-9 12-2Z" fill="#ffe45b" stroke-width="3"/>')+
+ fixture('locker','<rect x="9" y="6" width="82" height="88" rx="6" fill="#66548f"/>'+repeat(9,i=>'<g transform="translate('+(15+i%3*24)+' '+(12+Math.floor(i/3)*26)+')"><rect width="22" height="24" rx="3" stroke-width="2" fill="'+(i===4?'#74f3ed':i%3===0?'#ff8b5a':'#ffc35c')+'"/><path d="M14 11h3" stroke-width="3"/></g>'))+fixture('cat',cat);
+ document.querySelector('.defs defs').insertAdjacentHTML('beforeend',defs);
+}
+function exterior(){
+ const [name,light,base,dark]=finishes[career.paint];
+ const place=(id,x,y,w)=>owned(id)?'<use href="#fix-'+id+'" x="'+x+'" y="'+y+'" width="'+w+'" height="'+w+'"/>':'';
+ const box=(x,y,w,h,fill,r=4)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+fill+'"/>';
+ const labels=['Новая точка','Соседский ПВЗ','Уютный ПВЗ','Местная звезда','Любимый ПВЗ','Лучший в районе','Легенда города'];
+ return `<div class="exterior"><svg viewBox="0 0 480 224" aria-hidden="true">
+ <defs><linearGradient id="glass" x2="0" y2="1"><stop stop-color="#614995"/><stop offset="1" stop-color="#fa9a71"/></linearGradient></defs>
+ <g stroke="#432443" stroke-width="4" stroke-linejoin="round">
+ ${box(-6,-5,492,234,light)}${box(-5,182,490,48,'#ecad82')}
+ <path d="M0 204H480M120 204l-17 22m257-22 17 22M50 183l-17 21m397-21 17 21" stroke="#cc8468"/>
+ ${box(20,37,440,150,base,10)}${box(38,59,272,124,'#ffdea2')}${box(47,68,254,104,'url(#glass)')}
+ <path d="M52 157l82-84h21l-83 84m127-4 78-80h9l-78 80" fill="#fff" opacity=".18" stroke="none"/>
+ <g stroke-width="2.6">${[0,1,2,3,4].map(i=>box(57+i*35,128-i%2*14,35,39+i%2*14,i%2?'#ec8141':'#ffb25f')+box(68+i*35,128-i%2*14,10,16,'#ffe992')).join('')}</g>
+ ${box(333,57,104,144,dark)}${box(341,65,88,133,'#ffdf95')}${box(349,72,72,100,'url(#glass)')}
+ ${box(345,124,10,30,'#ffd267')}${box(322,196,126,11,'#ffce94')}
+ ${owned('counter')?box(39,146,270,39,'#20b2aa')+box(32,138,284,12,'#ffd076')+box(49,156,250,6,'#a1f1d8'):box(36,164,276,19,dark)}
+ ${place('lamp',75,64,61)}${place('lamp',188,65,57)}
+ ${owned('awning')?'<g transform="translate(4 18) scale(4.72 .86)"><use href="#fix-awning" width="100" height="100"/></g>':box(10,32,460,27,dark,9)}
+ ${box(154,5,172,46,'#412653',15)}
+ <text x="240" y="39" text-anchor="middle" fill="#ffe997" font-family="Nunito,sans-serif" font-size="35" font-weight="1000" stroke="none">П В З</text>
+ <path d="M169 28h20m102 0h20" stroke="#ffaf46" stroke-linecap="round"/>
+ ${place('tree',-1,107,105)}${place('locker',217,92,120)}${place('cat',123,owned('counter')?64:90,80)}
+ </g></svg><b>${labels[career.built.length]}</b></div>`;
+}
+function refreshHome(){
+ const shop=$('shop'),color=finishes[career.paint];
+ shop.style.setProperty('--pop',color[1]);
+ for(const [k] of catalogue)shop.classList.toggle('has-'+k,owned(k));
+ $('home').classList.toggle('ready',canBuild());
+ $('home').title='Мой ПВЗ · В кассе '+career.bank;
+ $('decoration').innerHTML=['tree','locker','cat'].filter(owned).map(k=>'<div class="orn-'+k+'">'+asset(k)+'</div>').join('');
+ $('overhang').innerHTML=(owned('awning')?'<div class="awning"></div>':'')+(owned('lamp')?asset('lamp')+asset('lamp'):'');
+}
+function branch(selected,notice=''){
+ const index=selected==null?Math.max(0,catalogue.findIndex(([k])=>!owned(k))):selected;
+ const [key,title,price,perk]=catalogue[index];
+ const balance=career.bank,done=owned(key),count=career.built.length;
+ const items=catalogue.map(([id,label,cost],i)=>'<button data-action="view'+i+'" aria-label="'+label+'" aria-pressed="'+(index===i)+'" class="'+(owned(id)?'fitted':'')+'">'+asset(id)+'<b>'+(owned(id)?'✓':cost)+'</b></button>').join('');
+ const paint=finishes.map(([name,color],i)=>'<button data-action="paint'+i+'" style="--swatch:'+color+'" aria-label="'+name+'" aria-pressed="'+(career.paint===i)+'"></button>').join('');
+ const purchase=done?'<b class="fittedNote">✓ Установлено</b>':balance<price?'<b class="shortage">Нужно ещё '+(price-balance)+' монет</b>':btn('build'+index,'Купить за '+price,'big green','coin');
+ dialog('branch','Мой ПВЗ',
+  '<div class="ledger"><span>Уровень '+(count+1)+' / 7</span><strong>'+svg('coin')+' Касса · '+balance+'</strong></div>'+
+  exterior()+'<div class="paints"><b>Цвет фасада</b>'+paint+'</div><div class="fixtures">'+items+'</div>'+
+  '<div class="offer" aria-live="polite"><b>'+title+'</b><small>'+perk+'</small>'+purchase+'</div>'+
+  '<div class="tips">'+(notice||(count===6?'ПВЗ полностью обустроен!':count===0?'В конце смены монеты перейдут в кассу.':'Выбери улучшение, чтобы узнать его бонус.'))+'</div>'+
+  btn('close',run.phase==='result'?'К итогам':'В игру','backHome','back'));
+ $('modal').style.setProperty('--pop',finishes[career.paint][1]);
+ $('modal').dataset.choice=index;
+}
+function manage(action){
+ if(action==='home'){branch();return true}
+ if(!$('modal').classList.contains('branch'))return false;
+ const choice=Number($('modal').dataset.choice);
+ if(/^view[0-5]$/.test(action)){branch(Number(action.slice(-1)));return true}
+ if(/^paint[0-2]$/.test(action)){
+  career.paint=Number(action.slice(-1));saveCareer();refreshHome();branch(choice);tone('click');return true;
+ }
+ if(action!=='build'+choice)return false;
+ const [key,title,cost]=catalogue[choice];
+ if(owned(key)||career.bank<cost)return true;
+ career.bank-=cost;career.built.push(key);
+ saveCareer();refreshHome();branch(choice,'Готово! Бонус уже действует.');tone('win');
+ if(!reduced.matches)celebrate($('modal').querySelector('.exterior'),16);
+ return true;
 }
 
 </script>
@@ -1010,13 +1618,15 @@ function soundIcon(){
  $('audio').ariaLabel=audioOn?'Выключить звук':'Включить звук';
  $('audio').setAttribute('aria-pressed',String(audioOn));
 }
+factoryDefs();registerFixtures();
 const career=loadCareer();
+refreshHome();
 let run=read('.run',null);
 const current=()=>run.cases[run.pos];
 const over=()=>run.lives===0||run.pos===run.cases.length-1;
 function persist(){write('.run',run)}
 function newShift(day,first=false){
- run={day,stage:Math.min(day,4),cases:makeShift(day,first,career.recent),pos:0,lives:3,score:0,combo:0,maxCombo:0,answers:[],phase:'choose',scanned:false};
+ run={day,stage:Math.min(day,4),...prepareShift(day,career,first),pos:0,lives:3,score:0,combo:0,maxCombo:0,answers:[],phase:'choose',scanned:false};
  noteGoods();persist();render(true);showLesson();
 }
 const canRecover=()=>run.lives===0&&!run.recovered&&(run.score>=300||career.tickets>0)&&run.pos+1<run.cases.length;
@@ -1033,7 +1643,7 @@ function playNext(){
 }
 function hud(){
  const {day,score,lives,answers,cases,pos}=run;
- $('shop').classList.toggle('evening',day>=3&&day%2===1);
+ setScene();
  badgeButton();
  $('shift').textContent='Смена '+day;
  $('money').textContent=score;
@@ -1048,7 +1658,7 @@ function person(animate){
  const visitor=customers[who];
  $('face').classList.toggle('visitor',who>=6);
  $('face').style.backgroundPosition=(who%3*50)+'% '+(who%6>2?100:0)+'%';
- $('buyer').textContent=visitor[0];$('phrase').textContent=visitor[line];
+ $('buyer').textContent=visitor[0];$('phrase').textContent=current().words||visitor[line];
  if(animate&&!reduced.matches){
   $('person').animate([{transform:'translateX(-22%)',opacity:0},{transform:'none',opacity:1}],{duration:380,easing:'ease-out'});
   $('bubble').animate([{transform:'translateY(12px) scale(.8)',opacity:.3},{transform:'none',opacity:1}],{duration:230,delay:70,fill:'backwards',easing:'ease-out'});
@@ -1065,7 +1675,7 @@ function variant(kind,v){
  switch(kind){
   case 'heart':return path(v?'M0 39Q-69 -8 -31 -27Q-15 -36 0 -18Q15 -36 31 -27Q69 -8 0 39Z':'M0 -43L38 0 0 43 -38 0Z','#f84e69',dark,6);
   case 'sun':return disk(26,v?'#ffbb36':'#f76845')+Array.from({length:v?8:4},(_,i)=>'<g transform="rotate('+i*(v?45:90)+')">'+line('M0 35V45',8)+'</g>').join('');
-  case 'flower':return [0,72,144,216,288].map(a=>'<g transform="rotate('+a+') translate(0 -25)">'+disk(17,v?'#fff5cf':'#f15373')+'</g>').join('')+disk(15,'#ffb835');
+  case 'flower':return (v?[0,60,120,180,240,300]:[0,72,144,216,288]).map(a=>'<g transform="rotate('+a+') translate(0 -25)">'+disk(17,v?'#fff5cf':'#f15373')+'</g>').join('')+disk(15,'#ffb835');
   case 'stars':return row(v?3:2,37,()=>'<g transform="scale(.36)">'+path('M0 -46L13 -15 45 -13 21 9 28 41 0 24 -28 41 -21 9 -45 -13 -14 -15Z',light,dark,7)+'</g>');
   case 'alien':return '<path d="M-42 26V-8H-30V-22H-15V-35H15V-22H30V-8H42V26H22V12H-22V26Z" fill="'+(v?'#72facc':'#ffb55b')+'"/>'+line(v?'M-15 -6h1 M15 -6h1':'M-20 -6H20',10);
   case 'mount':return disk(46,'#9bdefb')+path(v?'M-40 20L-9 -30 11 -3 20 -15 40 20Z':'M-40 20L0 -30 40 20Z','#fffcdf',dark,5);
@@ -1087,16 +1697,21 @@ function variant(kind,v){
 }
 function sprite(obj,example=[]){
  const i=obj.item;
+ const c=current();
+ const look=(obj===c.order||obj===c.actual)?c.look:null;
+ const body=i>=modelStart?assembly(i,look):'';
+ const hue=look&&i<modelStart?look.hue:0;
  const layers=parts[i].map(([x,y,d,angle,kind],k)=>
-  '<g transform="translate('+x+' '+y+') rotate('+angle+') scale('+d/100+')">'+variant(kind,(obj.detail>>k)&1)+'</g>').join('');
+  '<g transform="translate('+x+' '+y+') rotate('+angle+') scale('+d/100+')">'+motif(look?look.kinds[k]:kind,(obj.detail>>k)&1)+'</g>').join('');
  let ring=example.map(k=>{const [x,y,d]=parts[i][k];return '<circle class="demoCircle" cx="'+x+'" cy="'+y+'" r="'+(d/2+12)+'"/>'}).join('');
  if(run.phase==='feedback'&&diff(current())==='detail'){
   for(const [x,y,d] of changes(current()))ring+='<circle cx="'+x+'" cy="'+y+'" r="'+(d/2+13)+'" stroke="#fff" stroke-width="11" fill="none"/><circle cx="'+x+'" cy="'+y+'" r="'+(d/2+13)+'" stroke="#ea2149" stroke-width="6" fill="none"/>';
  }
- return '<div class="sprite sheet'+Math.floor(i/12)+'" style="--column:'+(i%4*100/3)+'%;--row:'+Math.floor(i%12/4)*50+'%;--hue:0deg"><svg viewBox="0 0 362 362" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+layers+ring+'</svg></div>';
+ return '<div class="sprite sheet'+Math.floor(i/12)+'" style="--column:'+(i%4*100/3)+'%;--row:'+Math.floor(i%12/4)*50+'%;--hue:'+hue+'deg"><svg viewBox="0 0 362 362" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+body+layers+ring+'</svg></div>';
 }
 const marks=['★','☾','◆','<svg viewBox="0 0 24 24" class="icon"><path d="M13 1L4 14H11L10 23 20 9H13Z"/></svg>'];
 function sticker(item,shown){
+ if(current().event!=null)return '<span class="seal special">'+(['Σ','⇄','↔'][current().event])+'</span>';
  if(current().double)return '<span class="seal duo">×2</span>';
  if(item.seal==null)return '';
  return '<span class="seal '+(shown?'shown':'')+'">'+(shown?marks[item.seal]:'УФ')+'</span>';
@@ -1106,12 +1721,13 @@ function product(o,actual){
  const name=products[o.item],label=actual?'Возврат':'Заказ';
  const reveal=run.phase==='feedback'?diff(current()):'';
  const hit=k=>reveal===k?' hit':'';
- const accessible=label+'. '+name+'. Код '+o.code+'. '+o.count+' шт.'+(o.seal!==null&&show?' Пломба '+seals[o.seal]:'');
+ const {number,quantity}=labelFor(current(),o);
+ const accessible=label+'. '+name+'. Код '+number+'. '+quantity+' шт.'+(o.seal!==null&&show?' Пломба '+seals[o.seal]:'');
  return '<button data-action="scan" class="piece '+(actual?'parcel':'paper')+'" aria-label="'+accessible+'. Рассмотреть">'+
  '<span class="tagline">'+svg(actual?'pack':'list')+label+'</span>'+
  '<div class="inside"><div class="image">'+sprite(o)+sticker(o,show)+'</div>'+
  '<div class="details"><div class="title">'+name+'</div>'+
- '<div class="ticket"><span class="barcode"></span><span class="code'+hit('code')+'">Код <b>'+o.code+'</b></span><b class="qty'+hit('count')+'">'+o.count+' шт.</b></div></div></div></button>';
+ '<div class="ticket"><span class="barcode"></span><span class="code'+hit('code')+'">Код <b>'+number+'</b></span><b class="qty'+hit('count')+'">'+quantity+' шт.</b></div></div></div></button>';
 }
 function pair(){const c=current();return product(c.order,false)+product(c.actual,true)}
 function render(animate=false){
@@ -1120,11 +1736,14 @@ function render(animate=false){
  $('shop').dataset.phase=phase;
  hud();person(animate);
  $('pair').innerHTML=pair();
- if(animate&&!reduced.matches)$('pair').animate([{transform:'translateY(13px)',opacity:.35},{transform:'none',opacity:1}],{duration:240,easing:'ease-out'});
+ if(animate&&!reduced.matches)$('pair').animate([{transform:'translateY(min(2svh, 13px))',opacity:.35},{transform:'none',opacity:1}],{duration:240,easing:'ease-out'});
  const prompt=$('prompt'),a=$('actions');
  let msg=run.stage===1?'Сравни рисунки · Нажми на товар для осмотра':'Совпадают детали, код и количество?';
  if(c.double)msg='×2 · Два отличия или всё совпадает?';
  if(c.order.seal!=null)msg=run.scanned?'Сверь знаки на пломбах и данные заказа':'Пломба УФ · Проверь через лупу';
+ $('shop').classList.toggle('specialOrder',c.event!=null);
+ $('shop').classList.toggle('reflected',c.event===2);
+ if(c.event!=null)msg=scenarios[c.event].hint+' · +'+(owned('lamp')?75:50);
  if(phase==='choose'){
   prompt.textContent=msg;
   a.innerHTML=btn('deny','Подмена!','big red','reject')+'<button class="lens circle" data-action="scan" aria-label="Рассмотреть оба товара">'+svg('lens')+'</button>'+btn('ok','Принять','big green','accept');
@@ -1133,7 +1752,7 @@ function render(animate=false){
   const last=run.answers[run.answers.length-1],correct=last.ok;
   const heading=correct?(diff(c)==='ok'?'Возврат принят!':'Подмена поймана!'):(diff(c)==='ok'?'Это честный возврат':last.pick==='ok'?'Подмена пропущена':last.pick==='miss'&&diff(c)==='detail'?'Мимо детали':'Другая причина');
   $('buyer').textContent=correct?'Верно!':'Ошибка';
-  $('phrase').textContent=describe(c);
+  $('phrase').textContent=explanation(c);
   $('shop').dataset.result=correct?'yes':'no';
   prompt.innerHTML='<b>'+heading+'</b>'+(run.combo>=2?'&nbsp; · Серия '+run.combo:'');
   a.innerHTML='<div class="reward">'+(correct?svg('coin')+'+'+last.delta:svg('heart')+'−1'+(last.delta?'　'+svg('coin')+last.delta:''))+'</div>'+btn('next',over()&&!canRecover()?'Итоги смены':'Дальше','big purple','next');
@@ -1142,7 +1761,7 @@ function render(animate=false){
 function answer(pick){
  const c=current(),ok=pick===diff(c);
  run.combo=ok?run.combo+1:0;run.maxCombo=Math.max(run.combo,run.maxCombo);
- const delta=ok?100+Math.min(5,run.combo-1)*10:-Math.min(50,run.score);
+ const delta=ok?100+Math.min(5,run.combo-1)*10+(c.event!=null?50:0)+payout(c):-Math.min(owned('counter')?25:50,run.score);
  if(!ok)run.lives--;
  run.score+=delta;run.answers.push({pick,ok,delta});run.phase='feedback';recordAnswer(c,ok);persist();
  tone(ok?'yes':'no');render();
@@ -1170,6 +1789,8 @@ function dialog(type,title,content,closable=true){
  if(!$('modal').open)$('modal').showModal();
  $('modal').scrollTop=0;
 }
+// Keep hit testing, pin positions and zoom in unreflected image coordinates.
+const direction=el=>el.classList.contains('mirrored')?-1:1;
 let zoom=1,panX=0,panY=0,drag=null,points=[];
 function alignView(){
  const clamp=x=>Math.max(1-zoom,Math.min(zoom-1,x));
@@ -1206,8 +1827,9 @@ function markInstruction(){
  return current().double?'Отметь 2 отличия. Оба фото связаны.':run.stage===1?'Отметь отличие на любом фото.':'Отметь отличие на фото или выбери причину.';
 }
 function inspectPane(obj,label){
+ const {number,quantity}=labelFor(current(),obj);
  const seal=obj.seal===null?'':'<span class="sealText">'+marks[obj.seal]+' '+seals[obj.seal]+'</span>';
- return '<div class="pane"><b>'+label+'</b><div class="viewport" tabindex="0" role="group" aria-label="'+label+'. Стрелки перемещают метку, Enter подтверждает.">'+sprite(obj)+'</div><div class="lineInfo"><span class="code'+(run.phase==='feedback'&&diff(current())==='code'?' hit':'')+'">'+obj.code+'</span><span class="qty'+(run.phase==='feedback'&&diff(current())==='count'?' hit':'')+'">'+obj.count+' шт.</span>'+seal+'</div></div>';
+ return '<div class="pane"><b>'+label+'</b><div class="viewport'+(current().event===2&&obj===current().actual?' mirrored':'')+'" tabindex="0" role="group" aria-label="'+label+'. Стрелки перемещают метку, Enter подтверждает.">'+sprite(obj)+'</div><div class="lineInfo"><span class="code'+(run.phase==='feedback'&&diff(current())==='code'?' hit':'')+'">'+number+'</span><span class="qty'+(run.phase==='feedback'&&diff(current())==='count'?' hit':'')+'">'+quantity+' шт.</span>'+seal+'</div></div>';
 }
 function inspect(reject=false,keep=false){
  const c=current(),review=run.phase==='feedback',uv=c.order.seal!=null;
@@ -1215,7 +1837,7 @@ function inspect(reject=false,keep=false){
  drag=null;points=[];cursor=null;
  if(!review){run.phase=reject?'reason':'choose';run.scanned=true;persist();render()}
  const fields=c.double||run.stage===1?'':['code','count',...(uv?['seal']:[])].map(k=>btn(k,reasons[k],'reason')).join('');
- const instruction=review?describe(c):reject?markInstruction():c.double?'Два отличия или полное совпадение.':'Увеличь фото и двигай их одновременно.';
+ const instruction=review?explanation(c):c.event!=null?scenarios[c.event].short+(reject?' Отметь деталь или выбери причину.':''):reject?markInstruction():c.double?'Два отличия или полное совпадение.':'Увеличь фото и двигай их одновременно.';
  dialog('zoom'+(uv?' uv':'')+(reject?' marking':''),review?'Проверка':reject?(c.double?'Отметь две детали':'Где подмена?'):'Осмотр товара',
  '<div class="zoomPair">'+inspectPane(c.order,'Заказ')+inspectPane(c.actual,'Возврат')+'</div>'+
  '<div class="zoomBar">'+btn('zoom','Увеличить ×2','zoomSwitch')+'<span id="guide">'+instruction+'</span></div>'+
@@ -1244,7 +1866,7 @@ $('modal').addEventListener('pointermove',e=>{
  if(Math.hypot(dx,dy)>7)drag.moved=true;
  if(drag.moved&&zoom>1){
   const size=drag.target.clientWidth;
-  panX=drag.panX+2*dx/size;panY=drag.panY+2*dy/size;alignView();
+  panX=drag.panX+2*dx/size*direction(drag.target);panY=drag.panY+2*dy/size;alignView();
  }
 });
 $('modal').addEventListener('pointercancel',()=>drag=null);
@@ -1253,7 +1875,7 @@ $('modal').addEventListener('pointerup',e=>{
  const d=drag;drag=null;
  if(d.moved)return;
  const r=d.target.querySelector('.sprite').getBoundingClientRect();
- const x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+ const x=(direction(d.target)===1?e.clientX-r.left:r.right-e.clientX)/r.width,y=(e.clientY-r.top)/r.height;
  if(run.phase==='reason')putPoint(x*362,y*362);
  else{
   zoom=zoom===1?2:1;
@@ -1273,7 +1895,7 @@ $('modal').addEventListener('keydown',e=>{
  e.preventDefault();
  const {x,y}=cursor||{x:181,y:181};
  const clamp=n=>Math.max(0,Math.min(362,n));
- cursor={x:clamp(x+12*((e.key==='ArrowRight')-(e.key==='ArrowLeft'))),y:clamp(y+12*((e.key==='ArrowDown')-(e.key==='ArrowUp')))};
+ cursor={x:clamp(x+12*direction(e.target)*((e.key==='ArrowRight')-(e.key==='ArrowLeft'))),y:clamp(y+12*((e.key==='ArrowDown')-(e.key==='ArrowUp')))};
  $('modal').querySelectorAll('.viewport .sprite').forEach(el=>{
   const mark=el.querySelector('.pointer')||document.createElement('span');mark.className='pointer';mark.style.left=cursor.x/3.62+'%';mark.style.top=cursor.y/3.62+'%';el.appendChild(mark);
  });
@@ -1290,7 +1912,7 @@ function welcome(){
   ['Сверяй этикетки','Вещи могут быть одинаковыми, а коды или количество — разными.',
    'Сверь все цифры и число штук. Если они отличаются, нажми <b>«Подмена!»</b> и выбери <b>«Код»</b> или <b>«Кол-во»</b>.',
    'На фото по-прежнему может измениться деталь.'],
-  ['Ночная смена','У некоторых заказов есть пломба. Знак под ней виден только через лупу.',
+  ['УФ-проверка','У некоторых заказов есть пломба. Знак под ней виден только через лупу.',
    'Сравни оба знака. Если они разные, выбери <b>«Подмена!» → «Пломба»</b>. Если одинаковые, проверь сам товар и этикетку.',
    'Символ «УФ» ещё не означает подмену.'],
   ['Смотри в оба','У заказов с отметкой ×2 бывает сразу два отличия или ни одного.',
@@ -1305,43 +1927,51 @@ function welcome(){
 }
 function acknowledge(){
  if(!career.introduced.includes(run.stage))career.introduced.push(run.stage);
- run.taught=true;saveCareer();persist();dismiss();tone('click');render(true);
+ run.taught=true;saveCareer();persist();dismiss();tone('click');render(true);showLesson();
 }
 function showLesson(){
- if(!run.taught&&!career.introduced.includes(run.stage))welcome();
+ if(!run.taught&&!career.introduced.includes(run.stage)){welcome();return}
+ const c=current();
+ if(c.event!=null&&!career.learned.includes(c.event))eventLesson(c);
 }
 function rules(){
  tone('click');
  const stage=run.stage;
- dialog('rules','Как играть','<ul><li>Слева заказ, справа возврат. Нажми на товар для осмотра. Увеличь и двигай обе картинки вместе.</li><li>Если всё совпало, нажми «Принять». Иначе выбери «Подмена!», отметь отличие на любом фото и подтверди.</li>'+
+ const extra=current().event!=null?'<li><b>'+scenarios[current().event].title+'</b>. '+scenarios[current().event].lesson+'</li>':'';
+ dialog('rules','Как играть','<ul>'+extra+'<li>Слева заказ, справа возврат. Нажми на товар для осмотра. Увеличь и двигай обе картинки вместе.</li><li>Если всё совпало, нажми «Принять». Иначе выбери «Подмена!», отметь отличие на любом фото и подтверди.</li>'+
  (stage>=2?'<li>Отдельно проверь код и количество. Для ошибки в них выбери кнопку под фотографиями.</li>':'')+
  (stage>=3?'<li>Пломбы УФ сравнивай через лупу. Если знаки разные, укажи «Пломба».</li>':'')+
  (stage>=4?'<li>В заказах ×2 отметь обе детали или прими товар, если отличий нет.</li>':'')+
- '<li>Ошибка стоит сердца и до 50 монет. После третьей ошибки, если остались покупатели, можно продолжить за билет или 300 монет.</li></ul>'+
- btn('close','Понятно','big green','accept')+btn('restart','Начать смену заново','textLink'));
+ '<li>Ошибка стоит сердца и до '+(owned('counter')?25:50)+' монет. После третьей ошибки, если остались покупатели, можно продолжить за билет или 300 монет.</li><li>В кассу ПВЗ поступает весь заработок за успешную смену и половина при проигрыше. Открой «Мой ПВЗ», чтобы купить улучшения.</li></ul>'+
+ btn('close','Понятно','big green','accept')+btn('restart','Собрать новую смену','textLink'));
 }
-function summary(){
+function summary(quiet=false){
  const good=run.answers.filter(a=>a.ok).length,success=run.lives>0,day=run.day;
  const total=run.cases.length,firstBest=read('.best'+day,0);
  const best=Math.max(firstBest,run.score);
  write('.best'+day,best);
- const advance=['','Дальше проверим коды и количество.','На вечерней смене появятся УФ-пломбы.','Дальше — заказы с двумя отличиями.'][day]||'В альбоме проверено '+career.seen.length+' из 36 товаров.';
+ const advance=['','Дальше проверим коды и количество.','В следующей смене появятся УФ-пломбы.','Дальше — заказы с двумя отличиями.'][day]||'В альбоме проверено '+career.seen.length+' из 40 товаров.';
  const awards=run.unlocked&&run.unlocked.length?'<div class="receipt">★ '+run.unlocked.join(' · ')+' · +'+run.unlocked.length+' 🎟</div>':'';
  const stars=success?'★'.repeat(run.lives)+'☆'.repeat(3-run.lives):'';
  dialog('results',success?'Смена завершена!':'Смена окончена',
  awards+'<div class="stars">'+stars+'</div><div class="total">'+svg('coin')+run.score+'</div>'+
  '<p>Верных решений <b>'+good+' из '+total+'</b><br>Лучшая серия <b>'+run.maxCombo+'</b> · Рекорд смены <b>'+best+'</b></p>'+
- '<p>'+(success?advance:'Сердца закончились. Попробуй ещё раз с новыми заказами.')+'</p>'+
+ credit()+'<p>'+(success?advance:'Сердца закончились. Попробуй ещё раз с новыми заказами.')+'</p>'+
  btn(success?'advance':'retry',success?'Смена '+(day+1):'Ещё попытка','big purple','next')+(success?btn('retry','Переиграть смену','textLink'):'')+btn('daily',available()?'Забрать награду':'Мои награды','textLink'),false);
- if(success){tone('win');if(!reduced.matches)celebrate($('content').querySelector('.stars'),22)}
+ if(success&&!quiet){tone('win');if(!reduced.matches)celebrate($('content').querySelector('.stars'),22)}
 }
 function dismiss(){ $('modal').close() }
 function act(action){
+ if(manage(action))return;
  if($('modal').open){
+  if($('modal').classList.contains('urgent')){
+   if(action==='understood'){career.learned.push(current().event);saveCareer();dismiss();tone('click')}
+   return;
+  }
   if($('modal').classList.contains('intro')){if(action==='start')acknowledge();return}
   if(['daily','book','medals'].includes(action)){rewardView(action);return}
   if(['claim','gift'].includes(action)){claimGift(action);return}
-  if(action==='close'&&run.phase==='result'){summary();return}
+  if(action==='close'&&run.phase==='result'){summary(true);return}
   if($('modal').classList.contains('zoom')){
    if(action==='zoom'){zoom=zoom===1?2:1;alignView();return}
    if(action==='close'){dismiss();if(run.phase==='reason'){run.phase='choose';persist();render()}return}
@@ -1362,7 +1992,7 @@ function act(action){
   }
   if(action==='finish'&&canRecover()){run.phase='result';completeShift();persist();summary();return}
   if(action==='close'){dismiss();tone('click')}
-  if(action==='restart')dialog('rules','Начать заново?','<p>Текущий результат смены сбросится. Рекорды останутся.</p>'+btn('retry','Начать заново','big red')+btn('close','Продолжить игру','textLink'));
+  if(action==='restart')dialog('rules','Сменить партию?','<p>Новые товары, посетители и оформление. Заработок этой смены сгорит. Касса ПВЗ и призы сохранятся.</p>'+btn('retry','Сменить партию','big red')+btn('close','Продолжить игру','textLink'));
   if(action==='advance'||action==='retry'){dismiss();newShift(run.day+Number(action==='advance'));tone('click')}
   return;
  }
@@ -1381,7 +2011,7 @@ document.addEventListener('click',e=>{
  if(button)act(button.dataset.action);
 });
 $('modal').oncancel=e=>{if($('modal').matches('.intro,.rescue,.results'))e.preventDefault();
- else if(run.phase==='result'){e.preventDefault();summary()}
+ else if(run.phase==='result'){e.preventDefault();summary(true)}
  else if(run.phase==='reason'){e.preventDefault();act('close')}};
 $('audio').onclick=()=>{audioOn=!audioOn;write('.audio',audioOn);soundIcon();tone('click')};
 $('help').onclick=rules;
@@ -1395,14 +2025,14 @@ document.addEventListener('keydown',e=>{
 document.addEventListener('visibilitychange',()=>{if(ctx)(document.hidden?ctx.suspend():ctx.resume()).catch(()=>{})});
 soundIcon();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){badgeButton();if($('modal').matches('.rewards[open]'))rewardView()}});
-if(run&&run.cases&&run.cases[run.pos]&&!run.stage&&run.day===1&&run.pos===0&&run.phase==='choose'&&!run.answers.length)run=null;
-if(run&&run.cases&&run.cases[run.pos]&&!run.stage){
- // Preserve completed decisions, scores and the current order on upgrade.
- run.stage=Math.max(2,Math.min(run.day+1,3));
- career.recent=run.cases.slice(0,run.pos+1).map(c=>c.order.item);
+// Public 0.2/0.3 runs have no generated looks. Keep every live decision and
+// the original pictures. New generator rules start with the following shift.
+if(run&&Array.isArray(run.cases)&&run.cases[run.pos]&&!seasons[run.theme]){
+ run.stage=run.stage||Math.max(2,Math.min(run.day+1,3));
+ run.theme=run.stage===3?4:3;
+ career.lastTheme=run.theme;
+ career.recent=[...new Set(career.recent.concat(run.cases.slice(0,run.pos+1).map(c=>c.order.item)))];
  if(run.phase==='result')run.paid=true;
- const fresh=makeShift(run.stage,false,career.recent);
- run.cases=run.cases.slice(0,run.pos+1).concat(fresh.slice(0,run.cases.length-run.pos-1));
  saveCareer();persist();
 }
 if(!run||!Array.isArray(run.cases)||!run.cases[run.pos])newShift(1,true);
